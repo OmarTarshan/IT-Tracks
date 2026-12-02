@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسارك البرمجي | CodePath</title>
+
+  <!-- Google Fonts: Cairo للواجهة العربية و JetBrains Mono للمصطلحات التقنية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            neoBlue: '#3B82F6',
+            neoCoral: '#F43F5E',
+            neoYellow: '#FACC15',
+            neoGreen: '#10B981',
+            neoPurple: '#8B5CF6',
+            neoOrange: '#F97316',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- =========================================================
+       NEO-BRUTALIST LIGHT THEME & PURE CSS HOVER EFFECTS
+       ========================================================= -->
+  <style>
+    :root {
+      --border-black: #000000;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ---------------------------------------------------------
+       القاعدة الأساسية لبطاقات وعناصر الـ Neo-Brutalism
+       --------------------------------------------------------- */
+    .neo-box {
+      background-color: #FFFFFF;
+      border: 2px solid #000000;
+      border-radius: 20px;
+      box-shadow: 6px 6px 0px #000000;
+    }
+
+    .neo-btn {
+      border: 2px solid #000000;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0px #000000;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .neo-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000000;
+    }
+
+    .neo-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+
+    /* ---------------------------------------------------------
+       تأثيرات الـ Hover على كروت التراكات بالـ CSS الصافي
+       --------------------------------------------------------- */
+    .track-card {
+      background-color: #FFFFFF;
+      border: 2px solid #000000;
+      border-radius: 20px;
+      box-shadow: 6px 6px 0px #000000;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .track-card:hover {
+      transform: translate(-5px, -5px);
+      box-shadow: 11px 11px 0px #000000;
+    }
+
+    .track-card:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px #000000;
+    }
+
+    /* تكبير ناعم للرسمة داخل الكارت عند الـ Hover */
+    .track-card .track-svg-wrap {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .track-card:hover .track-svg-wrap {
+      transform: scale(1.05);
+    }
+
+    /* تحريك السهم لليسار (اتجاه القراءة العربي) عند الـ Hover */
+    .track-card .track-cue-arrow {
+      display: inline-block;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .track-card:hover .track-cue-arrow {
+      transform: translateX(-6px);
+    }
+
+    /* كروت المصادر المجانية داخل صفحة التراك */
+    .resource-card {
+      background-color: #FFFFFF;
+      border: 2px solid #000000;
+      border-radius: 18px;
+      box-shadow: 5px 5px 0px #000000;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .resource-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 9px 9px 0px #000000;
+    }
+
+    .resource-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #000000;
+    }
+
+    /* روابط شريط التنقل (Navigation Links) */
+    .nav-link {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover {
+      background-color: #F8FAFC;
+      border-color: #000000;
+    }
+
+    .nav-link.active {
+      background-color: #FACC15;
+      color: #000000;
+      border-color: #000000;
+      box-shadow: 3px 3px 0px #000000;
+    }
+
+    /* المربع الملون الصغير المميز (مستوحى من النقاط المربعة في التصميم) */
+    .neo-bullet {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 2px solid #000000;
+      flex-shrink: 0;
+    }
+
+    /* تأثير التحديد الأزرق للعنوان الرئيسي */
+    .hero-highlight {
+      background-color: #3B82F6;
+      color: #FFFFFF;
+      padding: 2px 16px 6px;
+      border-radius: 6px;
+      display: inline-block;
+      line-height: 1.25;
+    }
+
+    /* حركة دخول سلسة عند التبديل بين الصفحات */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-enter {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-neoBlue selection:text-white">
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION BAR (شريط التنقل العلوي)
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-white border-b-2 border-black">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
+      <!-- شعار الموقع -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-neoBlue border-2 border-black shadow-[3px_3px_0px_#000000] flex items-center justify-center font-mono font-bold text-white text-sm group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[4px_4px_0px_#000000] transition-all">
+          &lt;/&gt;
+        </div>
+        <div>
+          <span class="block text-lg font-black text-black leading-none">مسارك البرمجي</span>
+          <span class="block text-[11px] font-mono font-bold text-slate-500 mt-0.5">CodePath</span>
+        </div>
+      </a>
+
+      <!-- روابط سطح المكتب -->
+      <div class="hidden xl:flex items-center gap-1.5">
+        <a href="#home" data-route="home" class="nav-link px-3.5 py-2 text-sm font-bold text-slate-800">الرئيسية</a>
+        <a href="#web" data-route="web" class="nav-link px-3 py-2 text-sm font-bold text-slate-800">تطوير الويب</a>
+        <a href="#mobile" data-route="mobile" class="nav-link px-3 py-2 text-sm font-bold text-slate-800">تطبيقات الموبايل</a>
+        <a href="#cyber" data-route="cyber" class="nav-link px-3 py-2 text-sm font-bold text-slate-800">الأمن السيبراني</a>
+        <a href="#ai" data-route="ai" class="nav-link px-3 py-2 text-sm font-bold text-slate-800">الذكاء الاصطناعي</a>
+        <a href="#gamedev" data-route="gamedev" class="nav-link px-3 py-2 text-sm font-bold text-slate-800">تطوير الألعاب</a>
+        <a href="#data" data-route="data" class="nav-link px-3 py-2 text-sm font-bold text-slate-800">علوم البيانات</a>
+      </div>
+
+      <!-- زر القائمة للموبايل والتابلت -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="فتح قائمة التنقل"
+        aria-expanded="false"
+        onclick="toggleMobileMenu()"
+        class="xl:hidden p-2.5 rounded-xl bg-white border-2 border-black shadow-[3px_3px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-black"
+      >
+        <svg id="icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- قائمة الموبايل المنسدلة -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-white border-t-2 border-black">
+      <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <a href="#home" data-route="home" onclick="closeMobileMenu()" class="nav-link px-4 py-2.5 text-sm font-bold text-slate-900">الرئيسية</a>
+        <a href="#web" data-route="web" onclick="closeMobileMenu()" class="nav-link px-4 py-2.5 text-sm font-bold text-slate-900">تطوير الويب</a>
+        <a href="#mobile" data-route="mobile" onclick="closeMobileMenu()" class="nav-link px-4 py-2.5 text-sm font-bold text-slate-900">تطبيقات الموبايل</a>
+        <a href="#cyber" data-route="cyber" onclick="closeMobileMenu()" class="nav-link px-4 py-2.5 text-sm font-bold text-slate-900">الأمن السيبراني</a>
+        <a href="#ai" data-route="ai" onclick="closeMobileMenu()" class="nav-link px-4 py-2.5 text-sm font-bold text-slate-900">الذكاء الاصطناعي</a>
+        <a href="#gamedev" data-route="gamedev" onclick="closeMobileMenu()" class="nav-link px-4 py-2.5 text-sm font-bold text-slate-900">تطوير الألعاب</a>
+        <a href="#data" data-route="data" onclick="closeMobileMenu()" class="nav-link px-4 py-2.5 text-sm font-bold text-slate-900">علوم البيانات</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTAINER (الصفحة الرئيسية أو صفحة التراك المختار)
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+    <!-- =======================================================
+         2. HOME PAGE VIEW (#home)
+         ======================================================= -->
+    <section id="home-view" class="page-enter">
+      <!-- Hero Section -->
+      <div class="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-black leading-snug mb-5">
+          اختار مسارك في
+          <span class="hero-highlight mt-2 sm:mt-0">عالم البرمجة!</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto mb-8">
+          دليل مبسّط وعملي يساعدك تتعرف على أشهر مجالات البرمجة بدون تشتت.
+          اضغط على أي تراك بالأسفل لتكتشف أدواته، خطوات البداية، وأفضل المصادر المجانية لتعلمه.
+        </p>
+
+        <!-- صف المزايا الـ 4 بنمط المربعات الملونة بحدود سوداء -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white border-2 border-black shadow-[3px_3px_0px_#000000]">
+            <span class="neo-bullet bg-neoBlue"></span>
+            <span class="text-sm font-extrabold text-black">خريطة طريق واضحة</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white border-2 border-black shadow-[3px_3px_0px_#000000]">
+            <span class="neo-bullet bg-neoCoral"></span>
+            <span class="text-sm font-extrabold text-black">أهم الأدوات</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white border-2 border-black shadow-[3px_3px_0px_#000000]">
+            <span class="neo-bullet bg-neoYellow"></span>
+            <span class="text-sm font-extrabold text-black">مصادر مجانية</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white border-2 border-black shadow-[3px_3px_0px_#000000]">
+            <span class="neo-bullet bg-neoGreen"></span>
+            <span class="text-sm font-extrabold text-black">بدون تعقيد</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tracks Cards Grid (3 أعمدة على الكمبيوتر، 2 على التابلت، 1 على الموبايل) -->
+      <div id="tracks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+        <!-- يتم توليد الكروت الـ 6 مع رسومات SVG المخصصة هنا -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. DEDICATED TRACK PAGE VIEW (#web, #mobile, ...)
+         ======================================================= -->
+    <section id="track-view" class="hidden page-enter">
+      <!-- يتم حقن محتوى التراك المختار هنا -->
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       4. CLEAN NEO-BRUTALIST FOOTER
+       ========================================================= -->
+  <footer class="mt-14 bg-white border-t-2 border-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-lg bg-neoYellow border-2 border-black shadow-[2px_2px_0px_#000000] flex items-center justify-center font-mono font-bold text-black text-xs">
+          &lt;/&gt;
+        </span>
+        <div>
+          <p class="text-sm font-black text-black">مسارك البرمجي — CodePath</p>
+          <p class="text-xs font-medium text-slate-600">دليلك البسيط لاختيار مجالك البرمجي والبدء صح.</p>
+        </div>
+      </div>
+
+      <p class="text-xs font-bold text-slate-600">
+        © 2026 مسارك البرمجي — جميع الحقوق محفوظة
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: رسومات SVG الاحترافية + بيانات التراكات + التنقل
+       ========================================================= -->
+  <script>
+    /**
+     * رسومات Vector SVG مخصصة، ملونة، ومفصلة لكل تراك بستايل إنفوجرافيك مسطح بحدود سوداء
+     */
+    const TRACK_ILLUSTRATIONS = {
+      // 1. تطوير الويب: نافذة متصفح ببلوكات ملونة، أقواس كود، ووسوم HTML/CSS
+      web: `
+        <svg viewBox="0 0 340 210" class="w-full h-full max-w-[310px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- نقاط وزخارف خلفية -->
+          <circle cx="38" cy="44" r="7" fill="#FACC15" stroke="#000" stroke-width="2"/>
+          <circle cx="305" cy="168" r="6" fill="#F43F5E" stroke="#000" stroke-width="2"/>
+          <path d="M298 38L308 48M308 38L298 48" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- نافذة المتصفح الرئيسية مع ظل صلب -->
+          <rect x="64" y="28" width="216" height="156" rx="14" fill="#000"/>
+          <rect x="58" y="22" width="216" height="156" rx="14" fill="#FFFFFF" stroke="#000" stroke-width="2.5"/>
+
+          <!-- شريط العنوان العلوي للمتصفح -->
+          <path d="M58 36C58 28.268 64.268 22 72 22H260C267.732 22 274 28.268 274 36V52H58V36Z" fill="#3B82F6" stroke="#000" stroke-width="2.5"/>
+          <circle cx="76" cy="37" r="4.5" fill="#F43F5E" stroke="#000" stroke-width="1.8"/>
+          <circle cx="91" cy="37" r="4.5" fill="#FACC15" stroke="#000" stroke-width="1.8"/>
+          <circle cx="106" cy="37" r="4.5" fill="#10B981" stroke="#000" stroke-width="1.8"/>
+          <rect x="122" y="31" width="136" height="12" rx="6" fill="#FFFFFF" stroke="#000" stroke-width="1.8"/>
+
+          <!-- محتوى الصفحة داخل المتصفح -->
+          <rect x="72" y="64" width="188" height="36" rx="8" fill="#EFF6FF" stroke="#000" stroke-width="2"/>
+          <rect x="82" y="74" width="84" height="7" rx="3.5" fill="#000"/>
+          <rect x="82" y="86" width="54" height="5" rx="2.5" fill="#64748B"/>
+          <rect x="206" y="72" width="44" height="20" rx="6" fill="#FACC15" stroke="#000" stroke-width="2"/>
+
+          <!-- 3 كروت داخل الواجهة -->
+          <rect x="72" y="110" width="56" height="54" rx="8" fill="#F43F5E" stroke="#000" stroke-width="2"/>
+          <rect x="82" y="122" width="36" height="18" rx="4" fill="#FFFFFF" stroke="#000" stroke-width="1.8"/>
+          <rect x="82" y="147" width="28" height="6" rx="3" fill="#000"/>
+
+          <rect x="138" y="110" width="56" height="54" rx="8" fill="#10B981" stroke="#000" stroke-width="2"/>
+          <circle cx="166" cy="131" r="10" fill="#FFFFFF" stroke="#000" stroke-width="1.8"/>
+          <rect x="150" y="147" width="32" height="6" rx="3" fill="#000"/>
+
+          <rect x="204" y="110" width="56" height="54" rx="8" fill="#8B5CF6" stroke="#000" stroke-width="2"/>
+          <text x="232" y="143" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="16">&lt;/&gt;</text>
+
+          <!-- شارة HTML عائمة -->
+          <rect x="20" y="96" width="54" height="30" rx="8" fill="#F97316" stroke="#000" stroke-width="2.2"/>
+          <text x="47" y="116" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12">HTML</text>
+
+          <!-- شارة CSS عائمة -->
+          <rect x="262" y="64" width="52" height="30" rx="8" fill="#FACC15" stroke="#000" stroke-width="2.2"/>
+          <text x="288" y="84" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12">CSS</text>
+
+          <!-- مؤشر فأرة صغير -->
+          <path d="M294 128L282 114L284 134L289 129L294 128Z" fill="#FFFFFF" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      `,
+
+      // 2. تطبيقات الموبايل: هاتف ذكي ببطاقات تطبيقات وإشعارات وأيقونات تفاعل
+      mobile: `
+        <svg viewBox="0 0 340 210" class="w-full h-full max-w-[310px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- دوائر زخرفية -->
+          <circle cx="54" cy="48" r="7" fill="#3B82F6" stroke="#000" stroke-width="2"/>
+          <circle cx="292" cy="158" r="8" fill="#FACC15" stroke="#000" stroke-width="2"/>
+
+          <!-- هيكل الهاتف الذكي مع ظل صلب -->
+          <rect x="122" y="20" width="106" height="174" rx="20" fill="#000"/>
+          <rect x="116" y="14" width="106" height="174" rx="20" fill="#FFFFFF" stroke="#000" stroke-width="2.5"/>
+
+          <!-- سماعة الهاتف العلوية -->
+          <rect x="150" y="23" width="38" height="6" rx="3" fill="#000"/>
+
+          <!-- شاشة التطبيق الداخلية -->
+          <rect x="126" y="38" width="86" height="132" rx="10" fill="#F8FAFC" stroke="#000" stroke-width="2"/>
+
+          <!-- بطاقة البروفايل داخل الهاتف -->
+          <rect x="133" y="46" width="72" height="34" rx="8" fill="#8B5CF6" stroke="#000" stroke-width="2"/>
+          <circle cx="147" cy="63" r="8" fill="#FACC15" stroke="#000" stroke-width="1.8"/>
+          <rect x="160" y="56" width="36" height="5" rx="2.5" fill="#FFFFFF"/>
+          <rect x="160" y="65" width="24" height="4" rx="2" fill="#DDD6FE"/>
+
+          <!-- ودجتين ملونتين داخل التطبيق -->
+          <rect x="133" y="88" width="33" height="36" rx="7" fill="#10B981" stroke="#000" stroke-width="2"/>
+          <path d="M144 106L149 111L157 101" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <rect x="172" y="88" width="33" height="36" rx="7" fill="#F43F5E" stroke="#000" stroke-width="2"/>
+          <circle cx="188.5" cy="106" r="7" fill="#FFF" stroke="#000" stroke-width="1.8"/>
+
+          <!-- شريط تنقل سفلي داخل التطبيق -->
+          <rect x="133" y="132" width="72" height="28" rx="7" fill="#3B82F6" stroke="#000" stroke-width="2"/>
+          <circle cx="149" cy="146" r="4" fill="#FFF"/>
+          <circle cx="169" cy="146" r="4" fill="#FACC15"/>
+          <circle cx="189" cy="146" r="4" fill="#FFF"/>
+
+          <!-- كارت إشعار عائم يمين -->
+          <rect x="234" y="44" width="82" height="42" rx="11" fill="#FACC15" stroke="#000" stroke-width="2.2"/>
+          <circle cx="252" cy="65" r="9" fill="#FFFFFF" stroke="#000" stroke-width="2"/>
+          <path d="M252 61V65L255 67" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+          <rect x="267" y="58" width="38" height="6" rx="3" fill="#000"/>
+          <rect x="267" y="68" width="24" height="5" rx="2.5" fill="#000" opacity="0.5"/>
+
+          <!-- كارت محادثة عائم يسار -->
+          <rect x="24" y="96" width="80" height="46" rx="11" fill="#3B82F6" stroke="#000" stroke-width="2.2"/>
+          <text x="64" y="116" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">Flutter</text>
+          <rect x="38" y="124" width="52" height="7" rx="3.5" fill="#FFFFFF" stroke="#000" stroke-width="1.6"/>
+
+          <!-- شارة iOS / Android -->
+          <rect x="242" y="106" width="66" height="28" rx="8" fill="#10B981" stroke="#000" stroke-width="2"/>
+          <text x="275" y="124" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">APP UI</text>
+        </svg>
+      `,
+
+      // 3. الأمن السيبراني: لابتوب بشاشة فحص كود خضراء، درع حماية بقفل، وعدسة فحص ثغرات
+      cyber: `
+        <svg viewBox="0 0 340 210" class="w-full h-full max-w-[310px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- مثلث تحذير أمني عائم -->
+          <path d="M294 34L312 64H276L294 34Z" fill="#FACC15" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M294 46V53M294 58H294.01" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
+
+          <!-- اللابتوب وشاشة الـ Terminal -->
+          <rect x="92" y="42" width="166" height="114" rx="12" fill="#000"/>
+          <rect x="86" y="36" width="166" height="114" rx="12" fill="#0F172A" stroke="#000" stroke-width="2.5"/>
+          <rect x="86" y="36" width="166" height="22" rx="10" fill="#334155" stroke="#000" stroke-width="2.5"/>
+          <circle cx="101" cy="47" r="3.5" fill="#F43F5E"/>
+          <circle cx="113" cy="47" r="3.5" fill="#FACC15"/>
+          <circle cx="125" cy="47" r="3.5" fill="#10B981"/>
+          <text x="195" y="51" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9">SYSTEM SCAN</text>
+
+          <!-- أسطر كود خضراء داخل الشاشة -->
+          <rect x="102" y="70" width="90" height="6" rx="3" fill="#10B981"/>
+          <rect x="102" y="83" width="124" height="6" rx="3" fill="#38BDF8"/>
+          <rect x="102" y="96" width="76" height="6" rx="3" fill="#10B981"/>
+          <rect x="102" y="109" width="108" height="6" rx="3" fill="#FACC15"/>
+          <rect x="102" y="122" width="64" height="6" rx="3" fill="#10B981"/>
+
+          <!-- قاعدة اللابتوب -->
+          <path d="M68 152H270L260 168H78L68 152Z" fill="#CBD5E1" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="148" y="156" width="42" height="5" rx="2.5" fill="#64748B"/>
+
+          <!-- درع الحماية + قفل على اليسار -->
+          <path d="M58 56L94 68V104C94 128 78 144 58 152C38 144 22 128 22 104V68L58 56Z" fill="#3B82F6" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="44" y="96" width="28" height="24" rx="5" fill="#FACC15" stroke="#000" stroke-width="2.2"/>
+          <path d="M50 96V88C50 83.5 53.5 80 58 80C62.5 80 66 83.5 66 88V96" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="58" cy="108" r="3" fill="#000"/>
+
+          <!-- عدسة فحص ثغرة (Bug) على اليمين -->
+          <circle cx="272" cy="112" r="28" fill="#FFFFFF" stroke="#000" stroke-width="2.5"/>
+          <circle cx="272" cy="112" r="21" fill="#FEE2E2" stroke="#000" stroke-width="2"/>
+          <!-- أيقونة Bug -->
+          <ellipse cx="272" cy="114" rx="9" ry="11" fill="#F43F5E" stroke="#000" stroke-width="2"/>
+          <circle cx="272" cy="101" r="5" fill="#000"/>
+          <path d="M259 109H263M258 115H263M259 121H264M281 109H285M281 115H286M280 121H285" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+          <!-- مقبض العدسة -->
+          <path d="M292 133L312 155" stroke="#F43F5E" stroke-width="9" stroke-linecap="round"/>
+          <path d="M292 133L312 155" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      `,
+
+      // 4. الذكاء الاصطناعي: شريحة ذكية وشبكة عصبية مترابطة وروبوت صغير
+      ai: `
+        <svg viewBox="0 0 340 210" class="w-full h-full max-w-[310px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- خطوط الشبكة العصبية -->
+          <path d="M72 62L134 90M72 106L134 106M72 150L134 122" stroke="#000" stroke-width="2.5"/>
+          <path d="M268 62L206 90M268 106L206 106M268 150L206 122" stroke="#000" stroke-width="2.5"/>
+
+          <!-- العقد العصبية اليسرى -->
+          <circle cx="66" cy="62" r="14" fill="#3B82F6" stroke="#000" stroke-width="2.5"/>
+          <circle cx="66" cy="106" r="14" fill="#FACC15" stroke="#000" stroke-width="2.5"/>
+          <circle cx="66" cy="150" r="14" fill="#10B981" stroke="#000" stroke-width="2.5"/>
+
+          <!-- العقد العصبية اليمنى -->
+          <circle cx="274" cy="62" r="14" fill="#F43F5E" stroke="#000" stroke-width="2.5"/>
+          <circle cx="274" cy="106" r="14" fill="#8B5CF6" stroke="#000" stroke-width="2.5"/>
+          <circle cx="274" cy="150" r="14" fill="#F97316" stroke="#000" stroke-width="2.5"/>
+
+          <!-- أرجل شريحة المعالج المركزية -->
+          <path d="M150 42V56M170 42V56M190 42V56M150 154V168M170 154V168M190 154V168" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- شريحة الذكاء الاصطناعي المركزية مع ظل صلب -->
+          <rect x="132" y="62" width="84" height="96" rx="18" fill="#000"/>
+          <rect x="126" y="56" width="84" height="96" rx="18" fill="#FFFFFF" stroke="#000" stroke-width="2.5"/>
+          <rect x="138" y="68" width="60" height="72" rx="12" fill="#8B5CF6" stroke="#000" stroke-width="2.2"/>
+
+          <!-- نص AI + شرارة ذكية -->
+          <text x="168" y="113" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="26">AI</text>
+
+          <!-- نجوم/شرارات بيانات عائمة -->
+          <path d="M170 18L173 26L181 29L173 32L170 40L167 32L159 29L167 26L170 18Z" fill="#FACC15" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/>
+          <rect x="128" y="170" width="84" height="24" rx="8" fill="#000"/>
+          <text x="170" y="186" text-anchor="middle" fill="#FACC15" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">NEURAL NET</text>
+        </svg>
+      `,
+
+      // 5. تطوير الألعاب: ذراع تحكم ألعاب، مكعب 3D، شريط طاقة، ونجوم وعملات
+      gamedev: `
+        <svg viewBox="0 0 340 210" class="w-full h-full max-w-[310px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- شريط الطاقة (HP Bar) في الأعلى -->
+          <rect x="34" y="24" width="116" height="26" rx="8" fill="#FFFFFF" stroke="#000" stroke-width="2.2"/>
+          <text x="51" y="41" text-anchor="middle" fill="#000" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">HP</text>
+          <rect x="64" y="31" width="76" height="12" rx="4" fill="#E2E8F0" stroke="#000" stroke-width="1.6"/>
+          <rect x="64" y="31" width="56" height="12" rx="4" fill="#10B981" stroke="#000" stroke-width="1.6"/>
+
+          <!-- مكعب 3D عائم على اليمين -->
+          <path d="M276 26L304 40V72L276 86L248 72V40L276 26Z" fill="#3B82F6" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M276 26L304 40L276 54L248 40L276 26Z" fill="#93C5FD" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M276 54V86" stroke="#000" stroke-width="2.2"/>
+
+          <!-- ذراع التحكم (Game Controller) مع ظل صلب -->
+          <path d="M88 78H260C278 78 292 92 296 110L302 146C305 162 292 174 276 174C266 174 257 168 252 160L238 142H110L96 160C91 168 82 174 72 174C56 174 43 162 46 146L52 110C56 92 70 78 88 78Z" fill="#000"/>
+          <path d="M82 72H254C272 72 286 86 290 104L296 140C299 156 286 168 270 168C260 168 251 162 246 154L232 136H104L90 154C85 162 76 168 66 168C50 168 37 156 40 140L46 104C50 86 64 72 82 72Z" fill="#FFFFFF" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- أسهم الاتجاهات (D-Pad) -->
+          <path d="M96 94H110V106H122V120H110V132H96V120H84V106H96V94Z" fill="#0F172A" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+
+          <!-- أزرار اللعب الملونة -->
+          <circle cx="234" cy="96" r="8" fill="#FACC15" stroke="#000" stroke-width="2"/>
+          <circle cx="252" cy="112" r="8" fill="#F43F5E" stroke="#000" stroke-width="2"/>
+          <circle cx="234" cy="128" r="8" fill="#10B981" stroke="#000" stroke-width="2"/>
+          <circle cx="216" cy="112" r="8" fill="#3B82F6" stroke="#000" stroke-width="2"/>
+
+          <!-- أزرار الوسط -->
+          <rect x="148" y="108" width="16" height="8" rx="4" fill="#94A3B8" stroke="#000" stroke-width="1.8"/>
+          <rect x="172" y="108" width="16" height="8" rx="4" fill="#F97316" stroke="#000" stroke-width="1.8"/>
+
+          <!-- عملة ذهبية ونجمة عائمة -->
+          <circle cx="196" cy="40" r="14" fill="#FACC15" stroke="#000" stroke-width="2.2"/>
+          <text x="196" y="45" text-anchor="middle" fill="#000" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">★</text>
+        </svg>
+      `,
+
+      // 6. علوم البيانات: شاشة داشبورد برسوم بيانية، مخطط دائري، وقاعدة بيانات
+      data: `
+        <svg viewBox="0 0 340 210" class="w-full h-full max-w-[310px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- شاشة لوحة البيانات (Dashboard) مع ظل صلب -->
+          <rect x="44" y="28" width="212" height="146" rx="14" fill="#000"/>
+          <rect x="38" y="22" width="212" height="146" rx="14" fill="#FFFFFF" stroke="#000" stroke-width="2.5"/>
+
+          <!-- شريط علوي للوحة البيانات -->
+          <rect x="38" y="22" width="212" height="28" rx="12" fill="#FACC15" stroke="#000" stroke-width="2.5"/>
+          <text x="144" y="40" text-anchor="middle" fill="#000" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">ANALYTICS DASHBOARD</text>
+
+          <!-- أعمدة الرسم البياني (Bar Chart) -->
+          <rect x="56" y="114" width="20" height="38" rx="4" fill="#3B82F6" stroke="#000" stroke-width="2"/>
+          <rect x="84" y="96" width="20" height="56" rx="4" fill="#F43F5E" stroke="#000" stroke-width="2"/>
+          <rect x="112" y="106" width="20" height="46" rx="4" fill="#8B5CF6" stroke="#000" stroke-width="2"/>
+          <rect x="140" y="76" width="20" height="76" rx="4" fill="#10B981" stroke="#000" stroke-width="2"/>
+
+          <!-- خط اتجاه صاعد فوق الأعمدة -->
+          <path d="M64 100L94 82L122 90L152 62" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="64" cy="100" r="4" fill="#FACC15" stroke="#000" stroke-width="1.8"/>
+          <circle cx="94" cy="82" r="4" fill="#FACC15" stroke="#000" stroke-width="1.8"/>
+          <circle cx="122" cy="90" r="4" fill="#FACC15" stroke="#000" stroke-width="1.8"/>
+          <circle cx="152" cy="62" r="4.5" fill="#F43F5E" stroke="#000" stroke-width="1.8"/>
+
+          <!-- مخطط دائري (Pie Chart) -->
+          <circle cx="206" cy="108" r="28" fill="#EFF6FF" stroke="#000" stroke-width="2.2"/>
+          <path d="M206 108V80A28 28 0 0 1 234 108H206Z" fill="#F43F5E" stroke="#000" stroke-width="2"/>
+          <path d="M206 108H234A28 28 0 0 1 196 134L206 108Z" fill="#3B82F6" stroke="#000" stroke-width="2"/>
+          <path d="M206 108L196 134A28 28 0 0 1 206 80V108Z" fill="#10B981" stroke="#000" stroke-width="2"/>
+
+          <!-- أسطوانة قاعدة البيانات (Database Stack) على اليمين -->
+          <ellipse cx="282" cy="158" rx="30" ry="10" fill="#3B82F6" stroke="#000" stroke-width="2.2"/>
+          <path d="M252 134V158C252 163.5 265.4 168 282 168C298.6 168 312 163.5 312 158V134" fill="#3B82F6" stroke="#000" stroke-width="2.2"/>
+          <ellipse cx="282" cy="134" rx="30" ry="10" fill="#93C5FD" stroke="#000" stroke-width="2.2"/>
+          <path d="M252 110V134C252 139.5 265.4 144 282 144C298.6 144 312 139.5 312 134V110" fill="#10B981" stroke="#000" stroke-width="2.2"/>
+          <ellipse cx="282" cy="110" rx="30" ry="10" fill="#6EE7B7" stroke="#000" stroke-width="2.2"/>
+          <text x="282" y="155" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10">SQL</text>
+        </svg>
+      `
+    };
+
+    /**
+     * قاعدة بيانات التراكات الـ 6 الكاملة
+     */
+    const TRACKS = [
+      {
+        id: 'web',
+        title: 'تطوير الويب',
+        englishTitle: 'Web Development',
+        pastelBg: '#FDF6EC',
+        accent: '#3B82F6',
+        shortDesc: 'بناء المواقع وتطبيقات الويب التفاعلية، من تصميم الواجهات الأمامية السريعة وحتى برمجة السيرفرات وقواعد البيانات.',
+        overview: 'تطوير الويب هو المجال المسؤول عن بناء المواقع والمنصات التي نستخدمها يومياً عبر المتصفح. ينقسم إلى الواجهات الأمامية (Front-End) التي يراها ويتفاعل معها المستخدم، والأنظمة الخلفية (Back-End) التي تدير البيانات والمنطق البرمجي، أو الجمع بينهما (Full-Stack). يتميز بسهولة البداية، سرعة رؤية النتائج، وتوفر فرص عمل ضخمة في الشركات والعمل الحر.',
+        duration: '6 – 9 شهور',
+        level: 'ممتاز للمبتدئين',
+        market: 'طلب مرتفع جداً',
+        tools: [
+          { name: 'HTML5', color: '#F97316' },
+          { name: 'CSS3 & Tailwind', color: '#3B82F6' },
+          { name: 'JavaScript', color: '#FACC15' },
+          { name: 'React / Next.js', color: '#0EA5E9' },
+          { name: 'Node.js / ASP.NET', color: '#10B981' },
+          { name: 'SQL & Git', color: '#8B5CF6' }
+        ],
+        roadmap: [
+          { title: 'بناء الهيكل والتنسيق', desc: 'تعلم HTML5 وCSS3 مع Flexbox وGrid، وتدرب على تصميم صفحات متجاوبة مع الموبايل.' },
+          { title: 'إضافة التفاعل بـ JavaScript', desc: 'إتقان أساسيات JavaScript، التعامل مع الـ DOM، وجلب البيانات من الـ APIs.' },
+          { title: 'إطار عمل حديث (Framework)', desc: 'اختر إطار عمل مطلوب مثل React للواجهات الأمامية أو Node.js للـ Back-End.' },
+          { title: 'تطبيق مشاريع حقيقية', desc: 'ابني 3 مشاريع متكاملة (متجر، لوحة تحكم، بورتفوليو) وارفعها على GitHub.' }
+        ],
+        resources: [
+          { title: 'Elzero Web School', url: 'https://elzero.org/', desc: 'أشهر وأشمل مصدر عربي لتعلم تطوير الويب من الصفر بخطط دراسية منظمة وتطبيقات عملية.', lang: 'عربي' },
+          { title: 'MDN Web Docs', url: 'https://developer.mozilla.org/', desc: 'المرجع الرسمي والأدق لكل تقنيات الويب (HTML, CSS, JS) مع أمثلة وشروحات مفصلة.', lang: 'إنجليزي' },
+          { title: 'freeCodeCamp', url: 'https://www.freecodecamp.org/', desc: 'منصة مجانية وتفاعلية بالكامل تتيح لك التعلم بالتطبيق العملي مع شهادات مجانية.', lang: 'إنجليزي' },
+          { title: 'CS50 Web Programming', url: 'https://cs50.harvard.edu/web/', desc: 'كورس جامعة هارفارد العملي لبناء تطبيقات ويب كاملة باستخدام Python وJavaScript.', lang: 'إنجليزي' }
+        ]
+      },
+      {
+        id: 'mobile',
+        title: 'تطبيقات الموبايل',
+        englishTitle: 'Mobile Apps',
+        pastelBg: '#ECFDF5',
+        accent: '#10B981',
+        shortDesc: 'تصميم وبرمجة تطبيقات الهواتف الذكية لنظامي Android وiOS بأداء سلس وواجهات عصرية مريحة للمستخدم.',
+        overview: 'تطوير تطبيقات الموبايل يمكّنك من صناعة التطبيقات التي يستخدمها الناس يومياً مثل تطبيقات التوصيل، المحادثة، والتعليم. يمكنك التخصص في التطوير الأصلي (Native) بلغة Kotlin لأندرويد أو Swift لآيفون، أو استخدام Flutter لكتابة كود واحد يعمل بكفاءة عالية على النظامين معاً.',
+        duration: '6 – 8 شهور',
+        level: 'مناسب للمبتدئين',
+        market: 'مطلوب بقوة',
+        tools: [
+          { name: 'Flutter', color: '#3B82F6' },
+          { name: 'Dart', color: '#0EA5E9' },
+          { name: 'Kotlin (Android)', color: '#8B5CF6' },
+          { name: 'Swift (iOS)', color: '#F97316' },
+          { name: 'Firebase', color: '#FACC15' },
+          { name: 'REST APIs', color: '#10B981' }
+        ],
+        roadmap: [
+          { title: 'أساسيات اللغة والـ OOP', desc: 'ابدأ بلغة Dart (لمسار Flutter) أو Kotlin وتعلم البرمجة كائنية التوجه جيداً.' },
+          { title: 'تصميم الشاشات والتنقل', desc: 'تدرّب على بناء واجهات مرنة (Widgets) والتنقل بين الصفحات بسلاسة.' },
+          { title: 'إدارة الحالة والاتصال بالإنترنت', desc: 'ربط التطبيق مع الـ APIs، حفظ البيانات محلياً، وفهم State Management.' },
+          { title: 'بناء تطبيق كامل ونشره', desc: 'صمّم تطبيقاً عملياً كاملاً (مثل تطبيق مهام أو متجر) وتعلّم خطوات رفعه على المتاجر.' }
+        ],
+        resources: [
+          { title: 'Flutter Official Docs', url: 'https://docs.flutter.dev/', desc: 'التوثيق الرسمي لـ Flutter مع دروس عملية تفاعلية (Codelabs) ممتازة للبداية.', lang: 'إنجليزي' },
+          { title: 'Wael Abu Hamza (Flutter)', url: 'https://www.youtube.com/@waelabohamza', desc: 'شروحات عربية عملية ومنظمة لتعلم Dart وFlutter وربط التطبيقات بالسيرفرات.', lang: 'عربي' },
+          { title: 'Android Developers Courses', url: 'https://developer.android.com/courses', desc: 'مسار جوجل الرسمي والمجاني لتعلم تطوير تطبيقات Android باستخدام Kotlin.', lang: 'إنجليزي' },
+          { title: 'freeCodeCamp Mobile', url: 'https://www.youtube.com/@freecodecamp', desc: 'كورسات فيديو طويلة ومجانية لبناء تطبيقات موبايل حقيقية من الصفر.', lang: 'إنجليزي' }
+        ]
+      },
+      {
+        id: 'cyber',
+        title: 'الأمن السيبراني',
+        englishTitle: 'Cybersecurity',
+        pastelBg: '#F5F3FF',
+        accent: '#F43F5E',
+        shortDesc: 'حماية الشبكات والأنظمة والتطبيقات من الهجمات الإلكترونية، واكتشاف الثغرات الأمنية ومعالجتها قبل استغلالها.',
+        overview: 'الأمن السيبراني هو خط الدفاع الأول للشركات والمؤسسات في العالم الرقمي. يتفرع بين اختبار الاختراق واكتشاف الثغرات (Red Team / Bug Bounty) وبين الحماية والمراقبة والاستجابة للحوادث (Blue Team). مجال شيق جداً لمحبي التحليل، الشبكات، وحل الألغاز التقنية.',
+        duration: '8 – 12 شهر',
+        level: 'يحتاج أساسيات شبكات',
+        market: 'عالي الطلب والأجر',
+        tools: [
+          { name: 'Networking (TCP/IP)', color: '#3B82F6' },
+          { name: 'Linux & Bash', color: '#FACC15' },
+          { name: 'Burp Suite', color: '#F97316' },
+          { name: 'Wireshark', color: '#0EA5E9' },
+          { name: 'Python Scripting', color: '#10B981' },
+          { name: 'OWASP Top 10', color: '#F43F5E' }
+        ],
+        roadmap: [
+          { title: 'أساسيات الشبكات وأنظمة التشغيل', desc: 'افهم كيف تعمل الشبكات والبروتوكولات (TCP/IP, HTTP) وإتقان سطر أوامر Linux.' },
+          { title: 'فهم الويب والبرمجة', desc: 'تعلّم أساسيات كيفية عمل مواقع الويب وقواعد البيانات وكتابة سكريبتات بـ Python.' },
+          { title: 'مبادئ الأمن والثغرات', desc: 'دراسة التشفير، أشهر ثغرات الويب (OWASP Top 10)، وأساليب تأمين الأنظمة.' },
+          { title: 'التدريب في مختبرات عملية', desc: 'مارس الحل العملي عبر المختبرات وتحديات الـ CTF على منصات تدريبية آمنة.' }
+        ],
+        resources: [
+          { title: 'TryHackMe', url: 'https://tryhackme.com/', desc: 'أشهر منصة تفاعلية لتعلم الأمن السيبراني من الصفر عبر مختبرات عملية ممتعة.', lang: 'إنجليزي' },
+          { title: 'PortSwigger Web Security', url: 'https://portswigger.net/web-security', desc: 'أكاديمية مجانية بالكامل وممتازة لتعلم ثغرات الويب وكيفية اكتشافها وإصلاحها.', lang: 'إنجليزي' },
+          { title: 'CyberTalents', url: 'https://cybertalents.com/', desc: 'منصة عربية وعالمية لتحديات الأمن السيبراني (CTFs) والتدريب العملي.', lang: 'عربي / إنجليزي' },
+          { title: 'إبراهيم حجازي (Zigoo0)', url: 'https://www.youtube.com/@Zigoo0', desc: 'محتوى عربي عملي ومبسّط لشرح اختبار الاختراق وأمن تطبيقات الويب.', lang: 'عربي' }
+        ]
+      },
+      {
+        id: 'ai',
+        title: 'الذكاء الاصطناعي',
+        englishTitle: 'Artificial Intelligence',
+        pastelBg: '#EFF6FF',
+        accent: '#8B5CF6',
+        shortDesc: 'بناء أنظمة ذكية قادرة على التعلم من البيانات، فهم النصوص والصور، وتقديم توقعات وحلول مبتكرة.',
+        overview: 'الذكاء الاصطناعي وتعلم الآلة (Machine Learning) هما المحرك الرئيسي لأحدث التقنيات العالمية مثل نماذج اللغات الكبيرة، الرؤية الحاسوبية، وأنظمة التوصية. يجمع هذا المسار بين البرمجة بلغة Python وفهم أساسيات الرياضيات والإحصاء لتدريب نماذج تتعلم الأنماط تلقائياً من البيانات.',
+        duration: '9 – 12 شهر',
+        level: 'يحتاج أساسيات رياضيات',
+        market: 'نمو سريع جداً',
+        tools: [
+          { name: 'Python', color: '#3B82F6' },
+          { name: 'NumPy & Pandas', color: '#10B981' },
+          { name: 'Scikit-Learn', color: '#F97316' },
+          { name: 'PyTorch', color: '#F43F5E' },
+          { name: 'TensorFlow', color: '#FACC15' },
+          { name: 'Math & Stats', color: '#8B5CF6' }
+        ],
+        roadmap: [
+          { title: 'إتقان Python والرياضيات', desc: 'تعلّم Python جيداً مع مراجعة الجبر الخطي، الاحتمالات، والإحصاء الأساسي.' },
+          { title: 'تحليل وتجهيز البيانات', desc: 'استخدام NumPy وPandas لتنظيف البيانات وفهمها قبل إدخالها للنماذج.' },
+          { title: 'تعلم الآلة (Machine Learning)', desc: 'فهم خوارزميات التصنيف والتنبؤ والتجميع وتقييم دقة النماذج بـ Scikit-Learn.' },
+          { title: 'التعلم العميق والمشاريع', desc: 'بناء شبكات عصبية بـ PyTorch والتخصص في NLP أو Computer Vision عبر Kaggle.' }
+        ],
+        resources: [
+          { title: 'CS50 AI with Python', url: 'https://cs50.harvard.edu/ai/', desc: 'كورس مجاني رائع من جامعة هارفارد يشرح مفاهيم الذكاء الاصطناعي بتطبيقات عملية.', lang: 'إنجليزي' },
+          { title: 'Fast.ai', url: 'https://course.fast.ai/', desc: 'دورة عملية شهيرة ومجانية لتعلم Deep Learning بأسلوب تطبيقي مباشر وفعّال.', lang: 'إنجليزي' },
+          { title: 'Kaggle Learn', url: 'https://www.kaggle.com/learn', desc: 'دروس قصيرة وتفاعلية في Python وتعلم الآلة مع تطبيق فوري داخل المتصفح.', lang: 'إنجليزي' },
+          { title: 'Hesham Asem (ML Arabic)', url: 'https://www.youtube.com/@HeshamAsem', desc: 'محتوى عربي غني ومرتب لشرح خوارزميات تعلم الآلة والتعلم العميق ببساطة.', lang: 'عربي' }
+        ]
+      },
+      {
+        id: 'gamedev',
+        title: 'تطوير الألعاب',
+        englishTitle: 'Game Development',
+        pastelBg: '#FFF7ED',
+        accent: '#F97316',
+        shortDesc: 'تحويل الأفكار والخيال إلى عوالم تفاعلية وألعاب 2D و3D باستخدام محركات الألعاب والبرمجة والفيزياء.',
+        overview: 'تطوير الألعاب يجمع بين متعة البرمجة والإبداع البصري والفيزياء وتصميم التجربة التفاعلية. سواء كنت تحلم بصناعة ألعاب مستقلة (Indie Games) ثنائية الأبعاد أو ألعاب 3D ضخمة، تمنحك محركات مثل Unity وGodot وUnreal الأدوات الكاملة لبناء ألعاب للكمبيوتر والموبايل.',
+        duration: '6 – 10 شهور',
+        level: 'مناسب للمبتدئين',
+        market: 'عمل حر واستوديوهات',
+        tools: [
+          { name: 'Unity Engine', color: '#0F172A' },
+          { name: 'C#', color: '#8B5CF6' },
+          { name: 'Unreal & C++', color: '#3B82F6' },
+          { name: 'Godot Engine', color: '#10B981' },
+          { name: '2D / 3D Physics', color: '#F97316' },
+          { name: 'Game Design', color: '#FACC15' }
+        ],
+        roadmap: [
+          { title: 'اختيار المحرك واللغة', desc: 'ابدأ بـ Unity مع لغة C# (أو Godot المجاني الخفيف) وتعلّم أساسيات البرمجة.' },
+          { title: 'أساسيات محرك الألعاب', desc: 'افهم المشاهد (Scenes)، الحركة، التصادمات (Collisions)، والواجهات (UI).' },
+          { title: 'بناء ألعاب صغيرة كاملة', desc: 'نفّذ لعبتين 2D بسيطتين من البداية للنهاية (شاشة بداية، نقاط، صوتيات، نهاية).' },
+          { title: 'تطوير المستوى والـ Game Jams', desc: 'تعلّم تحسين الأداء، جرّب ألعاب 3D، وشارك في مسابقات صناعة الألعاب.' }
+        ],
+        resources: [
+          { title: 'Unity Learn', url: 'https://learn.unity.com/', desc: 'المنصة الرسمية والمجانية من Unity بمسارات منظمة من الصفر حتى بناء ألعاب كاملة.', lang: 'إنجليزي' },
+          { title: 'Brackeys (YouTube)', url: 'https://www.youtube.com/@Brackeys', desc: 'أشهر قناة تعليمية مبسّطة لتعلم Unity وGodot وبرمجة الألعاب بأسلوب ممتع.', lang: 'إنجليزي' },
+          { title: 'Godot Official Docs', url: 'https://docs.godotengine.org/', desc: 'دليل ممتاز وبسيط لتعلم صناعة أول لعبة 2D و3D مجاناً بمحرك Godot مفتوح المصدر.', lang: 'إنجليزي' },
+          { title: 'CS50 Game Development', url: 'https://cs50.harvard.edu/games/', desc: 'كورس جامعة هارفارد العملي لفهم مبادئ برمجة الألعاب الكلاسيكية والحديثة.', lang: 'إنجليزي' }
+        ]
+      },
+      {
+        id: 'data',
+        title: 'علوم البيانات',
+        englishTitle: 'Data Science',
+        pastelBg: '#FEFCE8',
+        accent: '#EAB308',
+        shortDesc: 'تحويل الأرقام والبيانات الضخمة إلى رؤى واضحة ولوحات تحكم وتوقعات تساعد الشركات على اتخاذ قرارات أذكى.',
+        overview: 'تعتمد كل الشركات الحديثة على البيانات لاتخاذ قراراتها التجارية. يركز هذا التراك على جمع البيانات وتنظيفها، استخراج الإحصاءات، وتصميم لوحات تحكم (Dashboards) تفاعلية، وصولاً إلى التنبؤ بالاتجاهات المستقبلية باستخدام SQL وExcel وPower BI وPython.',
+        duration: '5 – 8 شهور',
+        level: 'مناسب جداً للمبتدئين',
+        market: 'مطلوب في كل القطاعات',
+        tools: [
+          { name: 'Excel', color: '#10B981' },
+          { name: 'SQL', color: '#3B82F6' },
+          { name: 'Power BI', color: '#FACC15' },
+          { name: 'Python (Pandas)', color: '#8B5CF6' },
+          { name: 'Tableau', color: '#F97316' },
+          { name: 'Statistics', color: '#F43F5E' }
+        ],
+        roadmap: [
+          { title: 'الإحصاء و Excel المتقدم', desc: 'إتقان المعادلات، الجداول المحورية (Pivot Tables)، ومبادئ الإحصاء الوصفي.' },
+          { title: 'قواعد البيانات و SQL', desc: 'تعلّم كتابة استعلامات SQL لاستخراج البيانات وتصفيتها ودمجها بكفاءة.' },
+          { title: 'تصميم لوحات التحكم (Dashboards)', desc: 'استخدام Power BI أو Tableau لتحويل الأرقام إلى تقارير بصرية تفاعلية.' },
+          { title: 'التحليل بـ Python وبناء Portfolio', desc: 'استخدام Pandas لتحليل بيانات حقيقية وعرض مشاريعك بشكل احترافي.' }
+        ],
+        resources: [
+          { title: 'Alex The Analyst', url: 'https://www.youtube.com/@AlexTheAnalyst', desc: 'مسار مجاني شامل وشهير جداً يشرح Excel وSQL وPower BI وPython عملياً.', lang: 'إنجليزي' },
+          { title: 'Kaggle Datasets & Courses', url: 'https://www.kaggle.com/', desc: 'آلاف مجموعات البيانات الحقيقية للتدريب عليها وبناء مشاريع قوية لملف أعمالك.', lang: 'إنجليزي' },
+          { title: 'SQLBolt', url: 'https://sqlbolt.com/', desc: 'موقع تفاعلي سريع وبسيط لتعلم أساسيات SQL بالتطبيق المباشر في المتصفح.', lang: 'إنجليزي' },
+          { title: 'Mustafa Othman (Data Arabic)', url: 'https://www.youtube.com/@MustafaOthman', desc: 'شروحات عربية واضحة ومنظمة في تحليل البيانات وPower BI وSQL وPython.', lang: 'عربي' }
+        ]
+      }
+    ];
+
+    // ألوان المربعات المرقمة لخطوات خريطة البداية
+    const STEP_COLORS = ['#3B82F6', '#F43F5E', '#FACC15', '#10B981'];
+
+    /**
+     * 1. توليد كروت التراكات الـ 6 في الصفحة الرئيسية
+     */
+    function renderHomeCards() {
+      const grid = document.getElementById('tracks-grid');
+      grid.innerHTML = TRACKS.map(track => `
+        <a href="#${track.id}" class="track-card group">
+          <!-- الجزء العلوي: خلفية باستيل ناعمة + رسمة SVG مخصصة + فاصل أسود 2px -->
+          <div
+            class="h-[225px] w-full border-b-2 border-black p-4 flex items-center justify-center overflow-hidden"
+            style="background-color: ${track.pastelBg};"
+          >
+            <div class="track-svg-wrap w-full h-full flex items-center justify-center">
+              ${TRACK_ILLUSTRATIONS[track.id]}
+            </div>
+          </div>
+
+          <!-- الجزء السفلي: خلفية بيضاء + العنوان والوصف وزر الاستكشاف -->
+          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <h2 class="text-xl sm:text-2xl font-black text-black">
+                  ${track.title}
+                </h2>
+                <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 border-2 border-black text-black shrink-0">
+                  ${track.englishTitle.split(' ')[0]}
+                </span>
+              </div>
+              <p class="text-sm sm:text-[15px] text-slate-600 font-medium leading-relaxed mb-5">
+                ${track.shortDesc}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t-2 border-slate-100 flex items-center justify-between">
+              <span class="text-sm font-black text-black group-hover:text-neoBlue transition-colors">
+                استكشف المسار
+              </span>
+              <span class="track-cue-arrow w-8 h-8 rounded-lg bg-neoYellow border-2 border-black flex items-center justify-center font-black text-black text-base shadow-[2px_2px_0px_#000000]">
+                ←
+              </span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    /**
+     * 2. توليد الصفحة المخصصة لكل تراك
+     */
+    function renderTrackPage(trackId) {
+      const index = TRACKS.findIndex(t => t.id === trackId);
+      const track = TRACKS[index];
+      if (!track) return false;
+
+      const prevTrack = TRACKS[(index - 1 + TRACKS.length) % TRACKS.length];
+      const nextTrack = TRACKS[(index + 1) % TRACKS.length];
+      const container = document.getElementById('track-view');
+
+      container.innerHTML = `
+        <!-- زر العودة للرئيسية بنمط Neo-Brutalist -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <a href="#home" class="neo-btn bg-white px-5 py-2.5 inline-flex items-center gap-2 text-sm font-extrabold text-black">
+            <span>→</span>
+            <span>العودة للرئيسية</span>
+          </a>
+
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-500">
+            <a href="#home" class="hover:text-black transition-colors">الرئيسية</a>
+            <span>/</span>
+            <span class="text-black">${track.title}</span>
+          </div>
+        </div>
+
+        <!-- بانر التراك الرئيسي (Split Layout: الرسمة + التعريف والمعلومات) -->
+        <div class="neo-box overflow-hidden mb-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- جانب الرسمة -->
+            <div
+              class="lg:col-span-5 p-6 sm:p-8 flex items-center justify-center border-b-2 lg:border-b-0 lg:border-l-2 border-black"
+              style="background-color: ${track.pastelBg};"
+            >
+              <div class="w-full max-w-[330px]">
+                ${TRACK_ILLUSTRATIONS[track.id]}
+              </div>
+            </div>
+
+            <!-- جانب التفاصيل -->
+            <div class="lg:col-span-7 p-6 sm:p-9 bg-white flex flex-col justify-center">
+              <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span
+                  class="px-3.5 py-1 rounded-xl border-2 border-black shadow-[3px_3px_0px_#000000] font-mono text-xs font-bold text-white"
+                  style="background-color: ${track.accent};"
+                >
+                  ${track.englishTitle}
+                </span>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl font-black text-black mb-4">
+                ${track.title}
+              </h1>
+
+              <p class="text-slate-600 text-sm sm:text-base font-medium leading-relaxed mb-7">
+                ${track.overview}
+              </p>
+
+              <!-- 3 شارات معلومات سريعة -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-black shadow-[3px_3px_0px_#000000]">
+                  <span class="block text-xs font-bold text-slate-500 mb-0.5">مدة التعلم التقريبية</span>
+                  <span class="block text-sm font-black text-black">${track.duration}</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-black shadow-[3px_3px_0px_#000000]">
+                  <span class="block text-xs font-bold text-slate-500 mb-0.5">مستوى البداية</span>
+                  <span class="block text-sm font-black text-black">${track.level}</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-black shadow-[3px_3px_0px_#000000]">
+                  <span class="block text-xs font-bold text-slate-500 mb-0.5">سوق العمل</span>
+                  <span class="block text-sm font-black text-black">${track.market}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- القسم 1: الأدوات واللغات الأساسية -->
+        <div class="mb-12">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="neo-bullet bg-neoBlue"></span>
+            <h2 class="text-2xl font-black text-black">الأدوات واللغات الأساسية</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            ${track.tools.map(tool => `
+              <div class="px-4 py-2.5 rounded-xl bg-white border-2 border-black shadow-[4px_4px_0px_#000000] flex items-center gap-2.5">
+                <span class="w-3.5 h-3.5 rounded-sm border-2 border-black shrink-0" style="background-color: ${tool.color};"></span>
+                <span class="font-mono text-sm font-bold text-black" dir="ltr">${tool.name}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- القسم 2: خريطة البداية (خطوة بخطوة) -->
+        <div class="mb-12">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="neo-bullet bg-neoCoral"></span>
+            <h2 class="text-2xl font-black text-black">خريطة البداية (خطوة بخطوة)</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${track.roadmap.map((step, idx) => `
+              <div class="p-5 sm:p-6 rounded-2xl bg-white border-2 border-black shadow-[5px_5px_0px_#000000] flex items-start gap-4">
+                <div
+                  class="w-11 h-11 rounded-xl border-2 border-black shadow-[3px_3px_0px_#000000] flex items-center justify-center font-mono font-black text-base shrink-0 ${STEP_COLORS[idx] === '#FACC15' ? 'text-black' : 'text-white'}"
+                  style="background-color: ${STEP_COLORS[idx]};"
+                >
+                  0${idx + 1}
+                </div>
+                <div>
+                  <h3 class="text-lg font-black text-black mb-1.5">${step.title}</h3>
+                  <p class="text-sm text-slate-600 font-medium leading-relaxed">${step.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- القسم 3: مصادر مجانية للبدء -->
+        <div class="mb-12">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="neo-bullet bg-neoGreen"></span>
+              <h2 class="text-2xl font-black text-black">مصادر مجانية للبدء</h2>
+            </div>
+            <span class="text-xs font-bold text-slate-500">تفتح الروابط في نافذة جديدة ↗</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${track.resources.map(res => {
+              const isArabic = res.lang.includes('عربي');
+              const badgeBg = isArabic ? '#FACC15' : '#EFF6FF';
+              return `
+                <a
+                  href="${res.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="resource-card p-5 sm:p-6 flex flex-col justify-between gap-4 group"
+                >
+                  <div>
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                      <h3 class="text-lg font-black text-black group-hover:text-neoBlue transition-colors">
+                        ${res.title}
+                      </h3>
+                      <span
+                        class="px-2.5 py-1 rounded-lg border-2 border-black text-xs font-extrabold text-black shrink-0"
+                        style="background-color: ${badgeBg};"
+                      >
+                        ${res.lang}
+                      </span>
+                    </div>
+                    <p class="text-sm text-slate-600 font-medium leading-relaxed">
+                      ${res.desc}
+                    </p>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-3 border-t-2 border-slate-100 text-xs font-black text-black">
+                    <span>زيارة المصدر المجاني</span>
+                    <span class="text-base">↗</span>
+                  </div>
+                </a>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- شريط التنقل السريع بين التراك السابق والتالي -->
+        <div class="pt-8 border-t-2 border-black flex flex-wrap items-center justify-between gap-4">
+          <a href="#${prevTrack.id}" class="neo-btn bg-white px-5 py-3 inline-flex items-center gap-2 text-sm font-extrabold text-black">
+            <span>→</span>
+            <span>السابق: ${prevTrack.title}</span>
+          </a>
+
+          <a href="#${nextTrack.id}" class="neo-btn bg-neoYellow px-5 py-3 inline-flex items-center gap-2 text-sm font-extrabold text-black">
+            <span>التالي: ${nextTrack.title}</span>
+            <span>←</span>
+          </a>
+        </div>
+      `;
+
+      return true;
+    }
+
+    /**
+     * 3. تحديث الرابط النشط في شريط التنقل
+     */
+    function updateActiveNav(route) {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.route === route);
+      });
+    }
+
+    /**
+     * 4. التوجيه السلس بالـ Hash (#home, #web, #mobile, ...)
+     */
+    function handleRouteChange() {
+      const route = window.location.hash.replace('#', '').trim() || 'home';
+      const homeView = document.getElementById('home-view');
+      const trackView = document.getElementById('track-view');
+
+      closeMobileMenu();
+
+      if (route !== 'home' && renderTrackPage(route)) {
+        homeView.classList.add('hidden');
+        trackView.classList.remove('hidden');
+        trackView.classList.remove('page-enter');
+        void trackView.offsetWidth;
+        trackView.classList.add('page-enter');
+        updateActiveNav(route);
+      } else {
+        trackView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+        homeView.classList.remove('page-enter');
+        void homeView.offsetWidth;
+        homeView.classList.add('page-enter');
+        updateActiveNav('home');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 5. قائمة الموبايل
+     */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('icon-open');
+      const closeIcon = document.getElementById('icon-close');
+      const btn = document.getElementById('mobile-menu-btn');
+
+      const isHidden = menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('icon-open');
+      const closeIcon = document.getElementById('icon-close');
+      const btn = document.getElementById('mobile-menu-btn');
+
+      if (!menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    // التشغيل الأولي
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHomeCards();
+      handleRouteChange();
+    });
+    window.addEventListener('hashchange', handleRouteChange);
+  </script>
+</body>
+</html>
